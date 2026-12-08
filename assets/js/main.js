@@ -7,6 +7,18 @@
   document.documentElement.classList.add('js');
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  /* Split each hero word into letters so each one reacts on hover. */
+  document.querySelectorAll('.letters').forEach(function (word) {
+    var text = word.textContent;
+    word.textContent = '';
+    Array.prototype.forEach.call(text, function (ch) {
+      var span = document.createElement('span');
+      span.className = 'letters__ch';
+      span.textContent = ch === ' ' ? '\u00a0' : ch;
+      word.appendChild(span);
+    });
+  });
+
   /* ---------------------------------------------------------------------
      Pricing draft preview.
      The pricing section is hidden by CSS for everyone by default. Appending

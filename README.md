@@ -47,8 +47,8 @@ No npm, no bundler, no Node.js required to run or edit this site.
 | Tangerine Orange | `#FF7547` |
 
 Typography: **Space Grotesk** for display/headings, **Inter** for body
-text (loaded from Google Fonts, with system-font fallback if that request
-is blocked by a network).
+text. Both are self-hosted in `assets/fonts/` (SIL Open Font Licence), so
+the site makes no requests to outside servers.
 
 ## Project structure
 
@@ -58,6 +58,7 @@ IIM-B-Project/
 ├── assets/
 │   ├── css/style.css        Full design system & responsive layout
 │   ├── js/main.js           Disclaimer gate, nav, reveal animations
+│   ├── fonts/               Space Grotesk & Inter (woff2) + licences
 │   └── img/favicon.svg      Favicon
 ├── .github/workflows/
 │   └── deploy.yml           GitHub Pages deployment workflow
@@ -135,10 +136,7 @@ work from a project-pages subpath.
   correctly
 - `tel:+918421040000` and `https://wa.me/918421040000` links verified
 - No broken in-page anchor links
-- No console errors from the page's own code (the only console error
-  seen in the development sandbox was the sandbox's own network proxy
-  blocking the external Google Fonts request — not a defect in the site;
-  a normal browser on the open internet loads these fonts directly)
+- No console or page errors
 - `prefers-reduced-motion` respected (marquee and scroll-reveal both
   disable themselves)
 - Pricing section confirmed hidden (`display: none`) without `?draft=1`,
